@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>YourApp Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d7afc;
+      --primary-dark: #155ec7;
+      --primary-light: #e8f1ff;
+      --success-bg: #dcfce7;
+      --success-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand-pill {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .lang-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Profile & status header */
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #334155;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .sub-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .user-name {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .chip-blue {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+    }
+
+    .guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Hero balance card */
+    .balance-hero {
+      background: linear-gradient(135deg, #3b82f6 0%, #1668dc 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(29, 122, 252, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .balance-hero .label {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .balance-hero .amount {
+      font-size: 34px;
+      font-weight: 800;
+      margin: 4px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .balance-hero .earning {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Mining package card visual */
+    .pkg-visual {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      color: #ffffff;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pkg-bronze {
+      background: linear-gradient(135deg, #c28855 0%, #8f5b32 100%);
+    }
+
+    .pkg-silver {
+      background: linear-gradient(135deg, #9fb0c4 0%, #68798e 100%);
+    }
+
+    .pkg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .pkg-rate {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .pkg-rate span {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .pkg-sub {
+      font-size: 13px;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .qr-badge {
+      background: #ffffff;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .pkg-bottom {
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .pkg-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Generic white cards & sections */
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-green {
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-soft-disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: not-allowed;
+    }
+
+    .collect-amount {
+      font-size: 26px;
+      font-weight: 800;
+      color: #16a34a;
+      margin: 4px 0;
+    }
+
+    .activity-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .activity-plus {
+      color: #16a34a;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Gateway & payout selector rows */
+    .gateway-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .gateway-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gateway-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .info-banner {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .warn-banner {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    /* Referral partner card */
+    .partner-hero {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .partner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .partner-stat {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .link-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .link-input {
+      flex: 1;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, #2563eb 0%, #1652c7 100%);
+      padding: 8px 6px 12px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn .ico {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="brand-pill">YourApp</div>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="en">🇬🇧 English</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+      </select>
+    </div>
+
+    <!-- ==================== TAB 1: MINING ==================== -->
+    <section id="tab-mining" class="tab-pane active">
+      <div class="profile-row">
+        <div class="profile-left">
+          <div class="avatar" id="userAvatar">U</div>
+          <div>
+            <div class="sub-label">Welcome back</div>
+            <div class="user-name" id="userName">User</div>
+          </div>
+        </div>
+        <button class="chip-blue" id="activeCardBadge">1 card mining</button>
+      </div>
+
+      <a class="guide-link" onclick="showToast('Getting started guide opened')">📖 Getting started</a>
+
+      <div class="balance-hero">
+        <div class="label">Total balance</div>
+        <div class="amount" id="totalBalance">$0.012</div>
+        <div class="earning">Earning <strong id="dailyRateText">$0.10</strong> per day</div>
+        <div class="hero-actions">
+          <button class="btn-white" onclick="switchTab('deposit')">↓ Deposit</button>
+          <button class="btn-glass" onclick="switchTab('withdraw')">↑ Withdraw</button>
+        </div>
+      </div>
+
+      <div class="pkg-visual pkg-bronze">
+        <div class="pkg-top">
+          <div>
+            <div class="pkg-rate">💎 $0.10 <span>/ day</span></div>
+            <div class="pkg-sub">$3.00 / 30 days <span class="tag-pill">FREE</span></div>
+          </div>
+          <div class="qr-badge">ID: BRZ-01</div>
+        </div>
+        <div class="pkg-bottom">
+          <div>
+            <div class="sub-label" style="color:rgba(255,255,255,0.85)">Mining card · Free</div>
+            <div class="pkg-title">STARTER</div>
+          </div>
+          <div style="font-size:12px;font-weight:700;opacity:0.9">BRONZE</div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="row-between" style="margin-bottom:12px">
+          <div style="font-weight:700;font-size:16px">My mining cards</div>
+          <span class="chip-blue" id="ownedCountChip">1 owned</span>
+        </div>
+        <div class="row-between" style="margin-bottom:14px">
+          <div>
+            <div style="font-weight:700">STARTER</div>
+            <div class="sub-label">$0.10/day · 30 days left</div>
+          </div>
+          <span class="badge-green">MINING</span>
+        </div>
+        <button class="btn-primary" onclick="switchTab('cards')">Get more cards</button>
+      </div>
+
+      <div class="card-box">
+        <div class="row-between">
+          <div>
+            <div class="sub-label">Mined so far</div>
+            <div class="collect-amount" id="minedAmount">$0.001262</div>
+            <div class="sub-label">1 card · $0.10/day · $3.00/30 days · each card mines 30 days</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:96px">
+            <button class="btn-primary" style="padding:10px 12px" onclick="collectMined()">Collect</button>
+            <button class="btn-secondary" onclick="switchTab('withdraw')">Withdraw</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px">Activity</div>
+        <div id="activityList">
+          <div class="activity-item">
+            <div>
+              <div style="font-weight:600;font-size:14px">Mining income</div>
+              <div class="sub-label">11/27/2026, 1:51:04 PM</div>
+            </div>
+            <div class="activity-plus">+$0.0039</div>
+          </div>
+          <div class="activity-item">
+            <div>
+              <div style="font-weight:600;font-size:14px">Mining income</div>
+              <div class="sub-label">11/27/2026, 12:55:19 PM</div>
+            </div>
+            <div class="activity-plus">+$0.0084</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CARDS ==================== -->
+    <section id="tab-cards" class="tab-pane">
+      <div class="row-between" style="margin-bottom:4px">
+        <h1 class="section-title">Mining Cards</h1>
+        <span class="chip-blue" id="cardsTabBalance">$0.012</span>
+      </div>
+      <p class="section-desc">Every card is a mining package that earns daily</p>
+
+      <div class="pkg-visual pkg-bronze">
+        <div class="pkg-top">
+          <div>
+            <div class="pkg-rate">💎 $0.10 <span>/ day</span></div>
+            <div class="pkg-sub">$3.00 / 30 days <span class="tag-pill">FREE</span></div>
+          </div>
+          <div class="qr-badge">ID: BRZ-01</div>
+        </div>
+        <div class="pkg-bottom">
+          <div>
+            <div class="sub-label" style="color:rgba(255,255,255,0.85)">Mining card · Free</div>
+            <div class="pkg-title">BRONZE</div>
+          </div>
+          <div style="font-size:12px;font-weight:700;opacity:0.9">BRONZE</div>
+        </div>
+      </div>
+      <div class="card-box row-between">
+        <div>
+          <div style="font-weight:700;font-size:16px">Bronze</div>
+          <div class="sub-label">Free mining · $0.10/day · $3.00/30 days</div>
+        </div>
+        <button class="btn-soft-disabled" disabled>Owned</button>
+      </div>
+
+      <div class="pkg-visual pkg-silver">
+        <div class="pkg-top">
+          <div>
+            <div class="pkg-rate">💠 $0.36 <span>/ day</span></div>
+            <div class="pkg-sub">$10.80 / 30 days <span class="tag-pill">12% Daily</span></div>
+          </div>
+          <div class="qr-badge">ID: SLV-02</div>
+        </div>
+        <div class="pkg-bottom">
+          <div>
+            <div class="sub-label" style="color:rgba(255,255,255,0.85)">Mining card · $3</div>
+            <div class="pkg-title">SILVER</div>
+          </div>
+          <div style="font-size:12px;font-weight:700;opacity:0.9">SILVER</div>
+        </div>
+      </div>
+      <div class="card-box row-between">
+        <div>
+          <div style="font-weight:700;font-size:16px">Silver</div>
+          <div class="sub-label">Income 12% per day · $0.36/day · $10.80/30 days</div>
+        </div>
+        <button class="btn-primary" style="width:auto;padding:10px 18px" onclick="buySilverCard()">Buy · $3</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TASKS ==================== -->
+    <section id="tab-tasks" class="tab-pane">
+      <h1 class="section-title">Tasks</h1>
+      <p class="section-desc">Complete tasks and unlock rewards</p>
+
+      <div class="card-box">
+        <div style="font-weight:700;font-size:15px;margin-bottom:10px">Official channel</div>
+        <div class="row-between">
+          <div class="gateway-left">
+            <div class="gateway-icon">📢</div>
+            <div>
+              <div style="font-weight:700;font-size:14px">Join @YourChannelNews</div>
+              <div class="sub-label">Needed only for the free Bronze card</div>
+            </div>
+          </div>
+          <span class="badge-green">✓ Done</span>
+        </div>
+      </div>
+
+      <div class="card-box" style="padding:0;overflow:hidden">
+        <div style="background:linear-gradient(90deg,#3b82f6,#1d7afc);color:#fff;padding:14px 16px">
+          <div style="font-weight:700;font-size:15px">✨ Partner tasks</div>
+          <div style="font-size:12.5px;opacity:0.92">Complete a task and earn $0.001</div>
+        </div>
+        <div style="padding:14px 16px">
+          <div class="row-between">
+            <div>
+              <div style="font-weight:700">Partner App</div>
+              <div class="activity-plus">+$0.001</div>
+            </div>
+            <button class="btn-primary" style="width:auto;padding:8px 18px" onclick="completePartnerTask()">Go</button>
+          </div>
+          <div class="sub-label" style="margin-top:10px">Optional · new tasks appear as they load</div>
+        </div>
+      </div>
+
+      <div class="card-box row-between">
+        <div class="gateway-left">
+          <div class="gateway-icon">▶️</div>
+          <div>
+            <div style="font-weight:700;font-size:14px">Watch an ad · <span class="activity-plus">$0.0001</span></div>
+            <div class="sub-label">Optional · watch the full ad to earn a bonus · <span id="adCount">0 / 20</span></div>
+          </div>
+        </div>
+        <button class="chip-blue" onclick="watchAdDemo()">1s</button>
+      </div>
+
+      <div class="card-box">
+        <div class="row-between" style="margin-bottom:12px">
+          <div style="font-weight:700;font-size:15px">Referral milestones</div>
+          <div class="sub-label">Verified: <strong>0</strong></div>
+        </div>
+        <div id="milestonesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DEPOSIT ==================== -->
+    <section id="tab-deposit" class="tab-pane">
+      <div class="guide-link" onclick="switchTab('mining')">← Home</div>
+      <h1 class="section-title">Deposit</h1>
+      <p class="section-desc" style="border-bottom:3px solid var(--primary);display:inline-block;padding-bottom:4px">
+        Step 1 · Choose your payment gateway
+      </p>
+
+      <div class="gateway-card" style="margin-top:14px;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff,#f0f7ff)" onclick="selectGateway('TON')">
+        <div class="gateway-left">
+          <div class="gateway-icon">TON</div>
+          <div>
+            <div style="font-weight:800;font-size:15px">TON <span class="chip-blue" style="padding:2px 8px;font-size:10px">⚡ 1-TAP</span></div>
+            <div class="sub-label">Tonkeeper · TON network</div>
+            <div class="sub-label">Live price: ...</div>
+            <div class="sub-label">Minimum $2 · price locked 30 min</div>
+          </div>
+        </div>
+        <div style="font-size:20px;color:var(--muted)">›</div>
+      </div>
+
+      <div class="gateway-card" style="border-color:#86efac;background:linear-gradient(180deg,#ffffff,#f2fcf5)" onclick="selectGateway('USDT BEP20')">
+        <div class="gateway-left">
+          <div class="gateway-icon" style="background:#dcfce7;color:#15803d">₮</div>
+          <div>
+            <div style="font-weight:800;font-size:15px">USDT <span class="badge-green" style="padding:2px 8px;font-size:10px">⚡ AUTO</span></div>
+            <div class="sub-label">BEP20 · BNB Smart Chain</div>
+            <div class="sub-label">1 USDT = $1.00</div>
+            <div class="sub-label">Minimum $2 · detected automatically</div>
+          </div>
+        </div>
+        <div style="font-size:20px;color:var(--muted)">›</div>
+      </div>
+
+      <div class="info-banner">
+        🛡️ Next you enter the amount. An invoice is created only after that, and it is valid for 30 minutes.
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: WITHDRAW ==================== -->
+    <section id="tab-withdraw" class="tab-pane">
+      <div class="guide-link" onclick="switchTab('mining')">← Home</div>
+      <h1 class="section-title">Withdraw</h1>
+      <p class="section-desc" style="border-bottom:3px solid var(--primary);display:inline-block;padding-bottom:4px">
+        Step 1 · Choose your payout gateway
+      </p>
+
+      <div class="info-banner" style="margin-top:14px;border-left:4px solid var(--primary)">
+        <div style="font-weight:700;margin-bottom:4px">🛡️ Secure &amp; fair payment processing</div>
+        Withdrawal requests are recorded automatically. Payouts are reviewed and sent manually. Processing times may vary; you will receive a bot notification when completed.
+      </div>
+
+      <div class="warn-banner">
+        At least $2 in confirmed deposits is required before any withdrawal, including referral and mining earnings.
+        <br /><br />
+        Only earned funds can be withdrawn. Deposit balance cannot be withdrawn; the amount and fee must fit your withdrawable earnings.
+        <br />
+        <a style="color:var(--primary);font-weight:700;cursor:pointer" onclick="switchTab('deposit')">Deposit →</a>
+      </div>
+
+      <div class="card-box">
+        <div class="row-between">
+          <div>
+            <div class="sub-label">Available balance</div>
+            <div style="font-size:24px;font-weight:800" id="withdrawAvail">$0.012</div>
+          </div>
+          <div style="text-align:right">
+            <div class="sub-label">Min $1</div>
+            <div class="sub-label">Fee $0.20</div>
+          </div>
+        </div>
+        <div class="sub-label" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+          Withdrawable balance: <strong>$0.0000</strong>
+        </div>
+      </div>
+
+      <div class="gateway-card" onclick="selectPayout('USDT BEP20')">
+        <div class="gateway-left">
+          <div class="gateway-icon" style="background:#dcfce7;color:#15803d">₮</div>
+          <div>
+            <div style="font-weight:800;font-size:15px">USDT BEP20</div>
+            <div class="sub-label">BEP20 · BNB Smart Chain</div>
+            <div class="sub-label">Paid out in USDT 1:1</div>
+            <div class="sub-label">Min $1 · fee $0.20 · reviewed manually</div>
+          </div>
+        </div>
+        <div style="font-size:20px;color:var(--muted)">›</div>
+      </div>
+
+      <div class="gateway-card" onclick="selectPayout('USDT TON')">
+        <div class="gateway-left">
+          <div class="gateway-icon">TON</div>
+          <div>
+            <div style="font-weight:800;font-size:15px">USDT TON</div>
+            <div class="sub-label">TON network · Tonkeeper</div>
+            <div class="sub-label">Paid out in USDT 1:1</div>
+            <div class="sub-label">Min $1 · fee $0.20 · reviewed manually</div>
+          </div>
+        </div>
+        <div style="font-size:20px;color:var(--muted)">›</div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: REFERRAL ==================== -->
+    <section id="tab-referral" class="tab-pane">
+      <div class="partner-hero">
+        <div style="font-size:11px;letter-spacing:1px;font-weight:700;opacity:0.85">PARTNER PROGRAM</div>
+        <div style="font-size:26px;font-weight:800;line-height:1.15;margin-top:6px">
+          Invite friends.<br />Earn on every one.
+        </div>
+
+        <div class="partner-grid">
+          <div class="partner-stat">
+            <div style="font-size:22px;font-weight:800">$0.01</div>
+            <div style="font-size:11.5px;opacity:0.9">per verified friend, ready to collect</div>
+          </div>
+          <div class="partner-stat">
+            <div style="font-size:22px;font-weight:800">15%</div>
+            <div style="font-size:11.5px;opacity:0.9">of every card your friends buy</div>
+          </div>
+        </div>
+
+        <div style="font-size:12.5px;margin-bottom:12px">🏆 Plus milestone bonuses up to $50</div>
+
+        <div class="partner-grid" style="margin-bottom:14px">
+          <div class="partner-stat">
+            <div style="font-size:10.5px;opacity:0.8">TOTAL EARNED</div>
+            <div style="font-size:20px;font-weight:800" id="refTotalEarned">$0.00</div>
+          </div>
+          <div class="partner-stat">
+            <div style="font-size:10.5px;opacity:0.8">TEAM SIZE</div>
+            <div style="font-size:20px;font-weight:800" id="refTeamSize">0</div>
+          </div>
+        </div>
+
+        <button class="btn-white" style="width:100%" onclick="shareInvite()">✈ Share invite link</button>
+      </div>
+
+      <div class="card-box">
+        <div class="sub-label" style="font-weight:600">Your personal link</div>
+        <div class="link-box">
+          <input class="link-input" id="refLinkInput" type="text" readonly value="https://t.me/YourBot/app?startapp=ref_10001" />
+          <button class="btn-primary" style="width:auto;padding:10px 14px" onclick="copyRefLink()">📋</button>
+        </div>
+      </div>
+
+      <div class="card-box row-between">
+        <div>
+          <div class="sub-label">Commission ready</div>
+          <div style="font-size:22px;font-weight:800;color:#16a34a" id="refCommissionReady">$0.0000</div>
+        </div>
+        <button class="btn-soft-disabled" disabled>Collect</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-tab="mining" onclick="switchTab('mining')">
+      <span class="ico">💎</span><span>Mining</span>
+    </button>
+    <button class="nav-btn" data-tab="cards" onclick="switchTab('cards')">
+      <span class="ico">💳</span><span>Cards</span>
+    </button>
+    <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">
+      <span class="ico">☆</span><span>Tasks</span>
+    </button>
+    <button class="nav-btn" data-tab="deposit" onclick="switchTab('deposit')">
+      <span class="ico">⬇</span><span>Deposit</span>
+    </button>
+    <button class="nav-btn" data-tab="withdraw" onclick="switchTab('withdraw')">
+      <span class="ico">⬆</span><span>Withdraw</span>
+    </button>
+    <button class="nav-btn" data-tab="referral" onclick="switchTab('referral')">
+      <span class="ico">👥</span><span>Referral</span>
+    </button>
+  </nav>
+
+  <script>
+    const state = {
+      balance: 0.012,
+      mined: 0.001262,
+      adsWatched: 0,
+      ownedCards: 1,
+      dailyIncome: 0.10
+    };
+
+    const milestones = [
+      { target: 10, reward: "$0.10" },
+      { target: 50, reward: "$0.50" },
+      { target: 200, reward: "$1.00" },
+      { target: 500, reward: "$5.00" },
+      { target: 1000, reward: "$10.00" },
+      { target: 5000, reward: "$50.00" }
+    ];
+
+    function renderMilestones() {
+      const container = document.getElementById("milestonesList");
+      container.innerHTML = milestones.map(m => `
+        <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+          <div class="row-between">
+            <div>
+              <div style="font-weight:700;font-size:14px">🏆 Invite ${m.target} friends</div>
+              <div class="sub-label">Reward ${m.reward}</div>
+            </div>
+            <button class="btn-soft-disabled" disabled>Claim</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="sub-label" style="text-align:right;margin-top:4px">0 / ${m.target}</div>
+        </div>
+      `).join("");
+    }
+
+    function refreshUI() {
+      document.getElementById("totalBalance").textContent = `$${state.balance.toFixed(3)}`;
+      document.getElementById("cardsTabBalance").textContent = `$${state.balance.toFixed(3)}`;
+      document.getElementById("withdrawAvail").textContent = `$${state.balance.toFixed(3)}`;
+      document.getElementById("minedAmount").textContent = `$${state.mined.toFixed(6)}`;
+      document.getElementById("adCount").textContent = `${state.adsWatched} / 20`;
+      document.getElementById("activeCardBadge").textContent = `${state.ownedCards} card mining`;
+      document.getElementById("ownedCountChip").textContent = `${state.ownedCards} owned`;
+      document.getElementById("dailyRateText").textContent = `$${state.dailyIncome.toFixed(2)}`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-pane").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+
+      const pane = document.getElementById(`tab-${tabName}`);
+      const btn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (pane) pane.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function collectMined() {
+      if (state.mined <= 0) {
+        showToast("Nothing to collect yet");
+        return;
+      }
+      const claimed = state.mined;
+      state.balance += claimed;
+      state.mined = 0;
+
+      const list = document.getElementById("activityList");
+      const item = document.createElement("div");
+      item.className = "activity-item";
+      item.innerHTML = `
+        <div>
+          <div style="font-weight:600;font-size:14px">Collected mining</div>
+          <div class="sub-label">${new Date().toLocaleString()}</div>
+        </div>
+        <div class="activity-plus">+$${claimed.toFixed(4)}</div>
+      `;
+      list.prepend(item);
+      refreshUI();
+      showToast(`Collected +$${claimed.toFixed(6)}`);
+    }
+
+    function buySilverCard() {
+      if (state.balance < 3) {
+        showToast("Insufficient balance ($3.00 required). Open Deposit to test.");
+        return;
+      }
+      state.balance -= 3;
+      state.ownedCards += 1;
+      state.dailyIncome += 0.36;
+      refreshUI();
+      showToast("Silver card unlocked!");
+    }
+
+    function completePartnerTask() {
+      state.balance += 0.001;
+      refreshUI();
+      showToast("Partner reward +$0.001 added");
+    }
+
+    function watchAdDemo() {
+      if (state.adsWatched < 20) state.adsWatched += 1;
+      state.balance += 0.0001;
+      refreshUI();
+      showToast("Ad bonus +$0.0001 added");
+    }
+
+    function selectGateway(gw) {
+      showToast(`Selected ${gw} deposit gateway (next: amount & 30m invoice)`);
+    }
+
+    function selectPayout(gw) {
+      showToast(`Selected ${gw} payout option`);
+    }
+
+    function copyRefLink() {
+      const input = document.getElementById("refLinkInput");
+      navigator.clipboard?.writeText(input.value).catch(() => {});
+      showToast("Referral link copied");
+    }
+
+    function shareInvite() {
+      const url = document.getElementById("refLinkInput").value;
+      if (window.Telegram?.WebApp?.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(
+          `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent("Join and start mining!")}`
+        );
+      } else {
+        copyRefLink();
+      }
+    }
+
+    function showToast(msg) {
+      if (window.Telegram?.WebApp?.showPopup) {
+        window.Telegram.WebApp.showPopup({ message: msg });
+      } else {
+        alert(msg);
+      }
+    }
+
+    // Initialize Telegram WebApp if available
+    if (window.Telegram?.WebApp) {
+      const tg = window.Telegram.WebApp;
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe?.user;
+      if (u?.first_name) {
+        document.getElementById("userName").textContent = u.first_name;
+        document.getElementById("userAvatar").textContent = u.first_name[0].toUpperCase();
+      }
+    }
+
+    renderMilestones();
+    refreshUI();
+  </script>
+</body>
+</html>
